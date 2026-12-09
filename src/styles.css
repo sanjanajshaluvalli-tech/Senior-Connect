@@ -1,0 +1,154 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-teal-soft: var(--teal-soft);
+  --color-orange-soft: var(--orange-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream-deep: var(--cream-deep);
+  --color-chat: var(--chat);
+  --color-chat-bubble: var(--chat-bubble);
+  --color-wa: var(--wa);
+  --color-wa-foreground: var(--wa-foreground);
+  --color-phone: var(--phone);
+  --color-phone-foreground: var(--phone-foreground);
+  --color-call: var(--call);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.975 0.015 85);
+  --cream-deep: oklch(0.94 0.028 82);
+  --foreground: oklch(0.25 0.06 260);
+  --card: oklch(0.995 0.006 85);
+  --card-foreground: oklch(0.25 0.06 260);
+  --popover: oklch(0.995 0.006 85);
+  --popover-foreground: oklch(0.25 0.06 260);
+  --primary: oklch(0.3 0.08 260);
+  --primary-foreground: oklch(0.98 0.012 85);
+  --secondary: oklch(0.94 0.028 82);
+  --secondary-foreground: oklch(0.3 0.08 260);
+  --muted: oklch(0.94 0.02 82);
+  --muted-foreground: oklch(0.45 0.04 260);
+  --accent: oklch(0.7 0.16 50);
+  --accent-foreground: oklch(0.2 0.05 260);
+  --orange-soft: oklch(0.93 0.05 60);
+  --teal: oklch(0.55 0.1 185);
+  --teal-foreground: oklch(0.99 0.01 185);
+  --teal-soft: oklch(0.92 0.04 185);
+  --success: oklch(0.58 0.14 150);
+  --success-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.57 0.21 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.88 0.025 80);
+  --input: oklch(0.86 0.025 80);
+  --ring: oklch(0.55 0.1 185);
+  --chat: oklch(0.93 0.025 120);
+  --chat-bubble: oklch(0.88 0.08 145);
+  --wa: oklch(0.52 0.12 165);
+  --wa-foreground: oklch(0.99 0.01 165);
+  --phone: oklch(0.2 0.03 260);
+  --phone-foreground: oklch(0.98 0.01 85);
+  --call: oklch(0.6 0.16 150);
+  --gradient-hero: radial-gradient(circle at 80% 20%, var(--teal-soft), transparent 55%),
+    radial-gradient(circle at 10% 90%, var(--orange-soft), transparent 50%);
+  --gradient-navy: linear-gradient(135deg, var(--primary), oklch(0.38 0.09 230));
+  --shadow-soft: 0 10px 30px -12px color-mix(in oklab, var(--primary) 22%, transparent);
+  --shadow-lift: 0 22px 50px -18px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+.hc {
+  --background: oklch(1 0 0);
+  --cream-deep: oklch(0.95 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --primary: oklch(0.15 0.05 260);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.15 0 0);
+  --border: oklch(0 0 0);
+  --teal: oklch(0.38 0.1 185);
+  --accent: oklch(0.55 0.18 45);
+  --secondary: oklch(0.92 0 0);
+}
+
+html { scroll-behavior: smooth; }
+html.large-text { font-size: 118.75%; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; overflow-wrap: anywhere; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+}
+
+@utility bg-hero { background-image: var(--gradient-hero); }
+@utility bg-navy { background-image: var(--gradient-navy); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+@utility card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+}
+@utility page-enter { animation: page-in 0.5s ease both; }
+
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.7 } 100% { transform: scale(1.6); opacity: 0 } }
+@utility pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+html[lang="kn"] { --font-sans: "Noto Sans Kannada", sans-serif; --font-display: "Noto Sans Kannada", sans-serif; }
+html[lang="ml"] { --font-sans: "Noto Sans Malayalam", sans-serif; --font-display: "Noto Sans Malayalam", sans-serif; }
+html[lang="hi"] { --font-sans: "Noto Sans Devanagari", sans-serif; --font-display: "Noto Sans Devanagari", sans-serif; }
+html[lang="kn"] body, html[lang="ml"] body, html[lang="hi"] body { line-height: 1.85; }
+header .font-display { overflow-wrap: normal; }
+@media (max-width: 480px) {
+  header > div { flex-wrap: wrap; gap: 0.5rem; }
+  header .font-display { font-size: 1rem; }
+  header > div > div { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@keyframes tap-hint { 0%,100% { transform: translate(0,0) } 50% { transform: translate(6px,8px) } }
+@utility tap-hint { animation: tap-hint 1.2s ease-in-out infinite; }
+@utility sim-screen-in { animation: page-in 0.3s ease both; }

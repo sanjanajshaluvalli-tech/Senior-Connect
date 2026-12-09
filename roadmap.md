@@ -1,0 +1,3 @@
+- [ ] Repair multilingual speech, replay, and help controls; test each language and control.
+- [ ] Add working simulator animations covering all requested demonstrations without changing existing pages.
+- [ ] Verify playback, navigation, language switching, and desktop/mobile layouts.
