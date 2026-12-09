@@ -194,12 +194,12 @@ function Contact() {
 
         <aside className="space-y-4">
           {[
-            { i: Mail, t: "Email", d: "hello@seniorconnect.example" },
-            { i: Phone, t: "Phone", d: "+91 00000 00000" },
+            { i: Mail, t: "Email", d: "seniorconnect95@gmail.com" },
+            { i: Phone, t: "Phone", d: "+91 1234567891" },
             {
               i: MapPin,
               t: "Address",
-              d: "Department of Computer Science, Your College, Bengaluru",
+              d: "Department of Computer Science, AJIET, Mangaluru",
             },
           ].map((c) => (
             <div
